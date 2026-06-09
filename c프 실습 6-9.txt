@@ -1,0 +1,150 @@
+1번 문제
+결과                 이유
+4                    a[N-1]은 int형 변수 1개
+40                 a는 int형 10개 배열
+4                    b[N-1][N-1]은 int형 변수 1개
+40                b[N-1]은 int형 10개 배열
+400                b는 10×10 크기의 int형 2차원 배열
+
+2번 문제
+결과
+6 5
+Hello
+Hello
+차이점 : str1은 문자열 상수 "Hello"로 초기화되었다.문자열 끝에 자동으로 널 문자('\0')가 추가된다. 따라서 크기는 5 + 1 = 6바이트이다. / str2는 문자 배열로 직접 초기화되었다. {'H','e','l','l','o'}만 저장되고 널 문자('\0')가 없다.따라서 크기는 5바이트이다.
+
+3번문제
+#include <stdio.h>
+int main(void)
+{
+    int N, key, i, pos = -1;
+    printf("Input size of the list : ");
+    scanf("%d", &N);
+    int list[N];
+    printf("Input %d values of the list : ", N);
+    for(i = 0; i < N; i++)
+        scanf("%d", &list[i]);
+    printf("Input a key value : ");
+    scanf("%d", &key);
+    for(i = 0; i < N; i++)
+    {
+        if(list[i] == key)
+        {
+            pos = i + 1;
+            break;
+        }
+    }
+
+    if(pos != -1)
+        printf("Find the key at %d of the list array\n", pos);
+    else
+        printf("Key not found\n");
+    return 0;
+}
+
+4번문제
+결과
+41
+18467
+6334
+26500
+19169
+
+3582
+25731
+29128
+21161
+9316
+차이점 : 왼쪽은 srand()를 사용하지 않아 실행할 때마다 값을 난수 출력. 오른쪽은 srand (time(NULL))를 사용하여 현재 시간을 seed로 설정해 실행할 때마다 다른 난수로 출력
+
+5번문제
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+int main(void)
+{
+    int i;
+    srand(time(NULL));
+    for(i = 0; i < 5; i++)
+        printf("%d\n", rand() % 100 + 1);
+    return 0;
+}
+
+6번문제
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+int main(void)
+{
+    int lotto[6];
+    int i;
+    srand(time(NULL));
+    for(i = 0; i < 6; i++)
+        lotto[i] = rand() % 45 + 1;
+    printf("Lotto Numbers : ");
+    for(i = 0; i < 6; i++)
+        printf("%d ", lotto[i]);
+    printf("\n");
+    return 0;
+}
+
+7번문제
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+int main(void)
+{
+    int n;
+    int lotto[100][5];
+    srand(time(NULL));
+    printf("Enter lotto set number : ");
+    scanf("%d", &n);
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < 5; j++)
+        {
+            lotto[i][j] = rand() % 45 + 1;
+        }
+    }
+    for(int i = 0; i < n; i++)
+    {
+        printf("Set %d : ", i + 1);
+        for(int j = 0; j < 5; j++)
+        {
+            printf("%d ", lotto[i][j]);
+        }
+        printf("\n");
+    }
+    return 0;
+}
+
+8번문제
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+int main(void)
+{
+    int n;
+    int lotto[100][5];
+    srand(time(NULL));
+    printf("Enter lotto set number : ");
+    scanf("%d", &n);
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < 5; j++)
+        {
+            lotto[i][j] = rand() % 45 + 1;
+        }
+    }
+    for(int i = 0; i < n; i++)
+    {
+        printf("Set %d : ", i + 1);
+
+        for(int j = 0; j < 5; j++)
+        {
+            printf("%d ", lotto[i][j]);
+        }
+        printf("\n");
+    }
+    return 0;
+}
